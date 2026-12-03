@@ -21,6 +21,7 @@ export const TITEL = {
   tagebuch: 'Tagebuch',
   briefe: 'Briefe',
   shop: 'Shop',
+  advent: 'Adventskalender',
   daten: 'Daten',
   betreuer: 'Betreuer'
 };

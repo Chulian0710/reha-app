@@ -17,6 +17,7 @@
   import Ziele from './views/Ziele.svelte';
   import Fortschritt from './views/Fortschritt.svelte';
   import Anlegen from './views/Anlegen.svelte';
+  import Advent from './views/Advent.svelte';
   import Feier from './lib/Feier.svelte';
 
   // Icons: einfache Linien, 24er Raster
@@ -27,7 +28,7 @@
     { id: 'fortschritt', label: 'Fortschritt', icon: 'M4 19h16M6 15l4-4 3 3 6-7' },
     { id: 'mehr', label: 'Mehr', icon: 'M6 12h.01M12 12h.01M18 12h.01' }
   ];
-  const gruppe = { plan: 'anlegen', uebungen: 'anlegen', pdfimport: 'anlegen', ziele: 'anlegen', messwerte: 'anlegen', tagebuch: 'mehr', briefe: 'mehr', shop: 'mehr', daten: 'mehr', betreuer: 'mehr' };
+  const gruppe = { plan: 'anlegen', uebungen: 'anlegen', pdfimport: 'anlegen', ziele: 'anlegen', messwerte: 'anlegen', tagebuch: 'mehr', briefe: 'mehr', shop: 'mehr', advent: 'mehr', daten: 'mehr', betreuer: 'mehr' };
 
   $: seite = $ansicht.seite;
   $: params = $ansicht.params;
@@ -91,6 +92,7 @@
   {:else if seite === 'tagebuch'}<Tagebuch />
   {:else if seite === 'briefe'}<Briefe />
   {:else if seite === 'shop'}<Shop />
+  {:else if seite === 'advent'}<Advent />
   {:else if seite === 'daten'}<Daten />
   {:else if seite === 'betreuer'}<Betreuer />
   {:else if seite === 'pdfimport'}<PdfImport {params} />
