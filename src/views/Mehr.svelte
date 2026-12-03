@@ -3,15 +3,18 @@
   import { db } from '../lib/db.js';
   import { punktestand } from '../lib/xp.js';
   import { briefStand } from '../lib/briefe.js';
+  import { adventStand } from '../lib/advent.js';
   import { gehe } from '../lib/nav.js';
 
   const info = liveQuery(async () => {
     const b = await briefStand();
+    const a = await adventStand();
     return {
       gels: (await punktestand()).gels,
       wuensche: await db.wuensche.where('status').equals('offen').count(),
       briefeNeu: b.ungeoeffnet.length,
-      briefeOffen: b.geoeffnet.length
+      briefeOffen: b.geoeffnet.length,
+      advent: a.aktiv ? a : null
     };
   });
 
@@ -26,6 +29,8 @@
     briefe: 'M4.5 6h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 7l8 6 8-6',
     // Einkaufstasche
     shop: 'M5.5 8h13l-.9 11.1a1 1 0 0 1-1 .9H7.4a1 1 0 0 1-1-.9zM9 10V7a3 3 0 0 1 6 0v3',
+    // Geschenk mit Schleife
+    advent: 'M4.5 10h15v3.5h-15zM5.5 13.5h13V20h-13zM12 10v10M12 10c-1.5-3.5-5-4-5-1.8 0 1.4 2.4 1.8 5 1.8zM12 10c1.5-3.5 5-4 5-1.8 0 1.4-2.4 1.8-5 1.8z',
     // Datenbank
     daten: 'M12 3.5c4.1 0 7.5 1.3 7.5 3s-3.4 3-7.5 3-7.5-1.3-7.5-3 3.4-3 7.5-3zM4.5 6.5v11c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-11M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3',
     // Schild mit Schloss
@@ -33,6 +38,15 @@
   };
 
   $: eintraege = [
+    ...(i.advent
+      ? [{
+          seite: 'advent',
+          titel: 'Adventskalender',
+          text: i.advent.warten ? `${mehrzahl(i.advent.warten, 'Türchen wartet', 'Türchen warten')} auf dich` : `${i.advent.gewonnen} Gels gewonnen`,
+          farbe: '#b3322a',
+          zahl: i.advent.warten
+        }]
+      : []),
     { seite: 'tagebuch', titel: 'Tagebuch', text: 'Alle Einträge', farbe: '#2f6f6a' },
     {
       seite: 'briefe',

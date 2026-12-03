@@ -13,12 +13,16 @@
   import Sheet from '../lib/Sheet.svelte';
   import BriefOeffnen from '../lib/BriefOeffnen.svelte';
   import { briefStand } from '../lib/briefe.js';
+  import { adventStand } from '../lib/advent.js';
   import { schmerzFarbe } from '../lib/schmerz.js';
   import SchmerzSkala from '../lib/SchmerzSkala.svelte';
 
   // Ungeöffnete Briefe stehen ganz oben (nur bei „Heute“)
   const briefe = liveQuery(briefStand);
   let offenerBrief = null;
+
+  // Im Advent: Hinweis aufs heutige Türchen, bis es freigerubbelt ist
+  const advent = liveQuery(() => adventStand());
 
   export let params = {};
 
@@ -162,6 +166,16 @@
           <button on:click={() => (offenerBrief = b)}>Öffnen</button>
         </div>
       {/each}
+    </div>
+  {/if}
+
+  {#if datum === h && $advent?.heute && $advent.heute.status !== 'offen'}
+    <div class="card advent-karte">
+      <div class="zeile">
+        <span class="advent-mini" aria-hidden="true">{$advent.heute.nr}</span>
+        <span class="zeile-text"><strong>Türchen {$advent.heute.nr} wartet</strong><br /><span class="muted">Ein Rubbellos im Adventskalender</span></span>
+        <button on:click={() => gehe('advent')}>Öffnen</button>
+      </div>
     </div>
   {/if}
 

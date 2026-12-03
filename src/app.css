@@ -539,3 +539,81 @@ button.schmerz-chip { min-height: 44px; padding: 0; border-radius: 10px; font-va
 @media (min-width: 560px) { .tagebuch-filter { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
 .tagebuch-filter label { margin-top: 4px; }
 mark { background: #fde68a; color: inherit; border-radius: 3px; padding: 0 1px; }
+
+/* --- Adventskalender --- */
+.advent { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; border-radius: 18px; background: #7a1f1b; background-image: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.12) 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.1) 0 1.5px, transparent 2.5px); background-size: 46px 46px, 61px 61px; perspective: 700px; }
+@media (min-width: 560px) { .advent { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; padding: 14px; } }
+button.tuer { position: relative; aspect-ratio: 1; min-height: 0; padding: 0; border: none; border-radius: 10px; background: #3a0f0c; overflow: visible; color: inherit; transform-style: preserve-3d; }
+button.tuer.tuer-gross { background: #2a0a08; }
+.tuer-blatt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(150deg, #2f6f6a, #1d4a46); border: 1.5px dashed rgba(255, 255, 255, 0.35); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18); transform-origin: left center; transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.3, 1); backface-visibility: hidden; }
+button.tuer:nth-child(3n + 2) .tuer-blatt { background: linear-gradient(150deg, #e0a43a, #a8701a); }
+button.tuer:nth-child(4n + 3) .tuer-blatt { background: linear-gradient(150deg, #c4561a, #8f3a10); }
+button.tuer.tuer-gross .tuer-blatt { background: linear-gradient(150deg, #f2c94c, #c4561a); }
+.tuer-nr { color: #fff; font-weight: 700; font-size: 1.35rem; font-family: Georgia, 'Times New Roman', serif; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); }
+button.tuer-zu .tuer-blatt { filter: saturate(0.4) brightness(0.75); }
+button.tuer-zu .tuer-nr { opacity: 0.6; }
+button.tuer-bereit .tuer-blatt, button.tuer-gezogen .tuer-blatt { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 0 0 2px #f2c94c; }
+button.tuer-heute .tuer-blatt { animation: tuer-wackeln 2.6s ease-in-out infinite; }
+button.tuer.tuer-geht .tuer-blatt { transform: rotateY(-105deg); animation: none; }
+button.tuer-offen { background: #fbf3e4; }
+.tuer-innen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 700; color: var(--gel-dunkel); font-size: 0.95rem; }
+.tuer-nr-klein { position: absolute; top: 4px; left: 6px; font-size: 0.7rem; color: var(--muted); }
+button.tuer:not(:disabled):is(.gedrueckt, :active) { transform: none; }
+@keyframes tuer-wackeln { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-3deg); } 90% { transform: rotate(3deg); } 95% { transform: rotate(-1.5deg); } }
+
+.ticket { position: relative; margin-top: 4px; padding: 14px; border-radius: 18px; background: #fffaf0; border: 2px solid #b3322a; box-shadow: 0 0 0 4px #fffaf0, 0 0 0 6px #e0a43a, 0 8px 24px rgba(122, 31, 27, 0.18); margin: 10px 6px 0; transition: box-shadow 0.4s; }
+.ticket-gold { border-color: #a8701a; background-color: #fff6dc; box-shadow: 0 0 0 4px #fff6dc, 0 0 0 6px #f2c94c, 0 8px 28px rgba(168, 112, 26, 0.35); }
+.ticket-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.ticket-titel { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 1.45rem; font-weight: 700; font-style: italic; color: #b3322a; line-height: 1.1; }
+.ticket-gold .ticket-titel { color: #a8701a; }
+.ticket-regel { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+button.ticket-ton { min-height: 40px; width: 40px; padding: 0; border-radius: 20px; border: 1px solid var(--line); background: #fff; color: var(--muted); flex-shrink: 0; }
+.ticket-raster { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ticket-raster canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.4s; z-index: 2; }
+.ticket-raster canvas.weg { opacity: 0; pointer-events: none; }
+.feld { aspect-ratio: 1.15; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--sf, #eef3f2); border: 1.5px dashed rgba(0, 0, 0, 0.1); visibility: hidden; transition: transform 0.25s, opacity 0.35s, filter 0.35s; }
+.feld.feld-offen { visibility: visible; }
+.feld-wert { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; color: var(--sc, var(--text)); }
+.feld-wert b { font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.sym-2 { --sf: #eef1ef; --sc: #5f6c6a; }
+.sym-5 { --sf: #dcebe9; --sc: #1d4a46; }
+.sym-10 { --sf: #e3f1dc; --sc: #3f6b26; }
+.sym-20 { --sf: #fde7d4; --sc: #a8480f; }
+.sym-50 { --sf: #fbdcd8; --sc: #a32a22; }
+.sym-100 { --sf: linear-gradient(140deg, #fff1b8, #f2c94c); --sc: #7a4d06; }
+.sym-100 .feld-wert b { text-shadow: 0 1px 0 #fff6d0; }
+.feld-neu { animation: feld-auf 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.feld-spannung { animation: feld-puls 1s ease-in-out infinite; box-shadow: 0 0 0 2px #e0a43a; }
+.feld-treffer { animation: feld-treffer 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both, feld-glanz 1.4s 0.6s ease-in-out infinite; box-shadow: 0 0 0 3px #f2c94c, 0 0 18px rgba(242, 201, 76, 0.9); border-color: transparent; z-index: 3; position: relative; }
+.feld-blass { opacity: 0.4; filter: grayscale(0.7); }
+@keyframes feld-auf { 0% { transform: scale(0.6) rotate(-6deg); } 100% { transform: scale(1); } }
+@keyframes feld-puls { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes feld-treffer { 0% { transform: scale(1); } 50% { transform: scale(1.15) rotate(3deg); } 100% { transform: scale(1.03); } }
+@keyframes feld-glanz { 0%, 100% { box-shadow: 0 0 0 3px #f2c94c, 0 0 12px rgba(242, 201, 76, 0.6); } 50% { box-shadow: 0 0 0 3px #f2c94c, 0 0 26px rgba(242, 201, 76, 1); } }
+.funke { position: absolute; z-index: 4; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 6px 2px rgba(242, 201, 76, 0.9); pointer-events: none; animation: funke 0.65s ease-out forwards; }
+@keyframes funke { to { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; } }
+.ticket-gewonnen { animation: ticket-wackeln 0.5s 0.25s; }
+.ticket-jackpot { animation: ticket-wackeln 0.5s 0.25s, ticket-jackpot 1.2s 0.5s ease-in-out 3; }
+@keyframes ticket-wackeln { 0%, 100% { transform: none; } 25% { transform: rotate(-1.5deg) scale(1.02); } 75% { transform: rotate(1.5deg) scale(1.02); } }
+@keyframes ticket-jackpot { 0%, 100% { box-shadow: 0 0 0 4px #fff6dc, 0 0 0 6px #f2c94c, 0 0 20px rgba(242, 201, 76, 0.5); } 50% { box-shadow: 0 0 0 4px #fff6dc, 0 0 0 6px #f2c94c, 0 0 60px rgba(242, 201, 76, 1); } }
+.ticket-ergebnis { display: flex; flex-direction: column; align-items: center; margin-top: 12px; animation: ergebnis-auf 0.6s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.gewinn-zahl { display: inline-flex; align-items: center; gap: 8px; font-size: 1.9rem; font-weight: 800; color: var(--gel-dunkel); }
+.jackpot-schrift { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 2.3rem; line-height: 1; background: linear-gradient(90deg, #a8701a, #f2c94c, #c4561a, #f2c94c, #a8701a); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: jackpot-glanz 1.6s linear infinite; }
+@keyframes ergebnis-auf { 0% { transform: scale(0.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes jackpot-glanz { to { background-position: 200% center; } }
+.gel-regen { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+.gel-regen span { position: absolute; top: -40px; animation: gel-fall var(--t) var(--d) cubic-bezier(0.4, 0, 0.8, 0.6) forwards; opacity: 0; }
+@keyframes gel-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(105vh) rotate(var(--r)); opacity: 0; } }
+.los-text { text-align: center; margin: 12px 0 0; }
+button.los-alles { display: block; margin: 8px auto 0; }
+
+.card.advent-karte { background: #fbecea; border-color: #f0c9c4; }
+.advent-karte .zeile { border-bottom: none; }
+.advent-mini { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #2f6f6a, #1d4a46); color: #fff; font-weight: 700; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; box-shadow: 0 0 0 2px #f2c94c; }
+
+@media (prefers-reduced-motion: reduce) {
+  button.tuer-heute .tuer-blatt { animation: none; }
+  .feld-neu, .feld-spannung, .feld-treffer, .ticket-gewonnen, .ticket-jackpot, .jackpot-schrift { animation: none; }
+  .gel-regen, .funke { display: none; }
+  .tuer-blatt { transition: none; }
+}
