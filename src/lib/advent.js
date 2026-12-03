@@ -9,15 +9,16 @@ import { db, heute, getEinstellung, setEinstellung } from './db.js';
 //    Das Los hat 9 Felder mit Gel-Werten. Drei gleiche = Gewinn (siehe karteBauen).
 // 2. Freirubbeln → Gutschrift im gelLog mit ref 'advent:<datum>' (auch bei 0 Gels, dann gilt es als aufgedeckt).
 
-// Gewinnchancen in Prozent. Durchschnitt etwa 11 Gels pro Türchen, also rund 265 Gels im ganzen Advent.
+// Gewinnchancen in Prozent. Durchschnitt etwa 5 Gels pro Türchen (Heiligabend mit eingerechnet gut 6),
+// also rund 150 Gels im ganzen Advent.
 export const GEWINNE = [
-  { gels: 0, chance: 15 },
-  { gels: 2, chance: 20 },
-  { gels: 5, chance: 25 },
-  { gels: 10, chance: 20 },
-  { gels: 20, chance: 12 },
-  { gels: 50, chance: 6 },
-  { gels: 100, chance: 2 }
+  { gels: 0, chance: 22 },
+  { gels: 2, chance: 33 },
+  { gels: 5, chance: 28 },
+  { gels: 10, chance: 11 },
+  { gels: 20, chance: 4.5 },
+  { gels: 50, chance: 1 },
+  { gels: 100, chance: 0.5 }
 ];
 
 // Heiligabend gibt es nie weniger als das hier
